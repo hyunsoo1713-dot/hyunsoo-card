@@ -137,6 +137,8 @@
     overflow: hidden;
   }
   .art img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -148,6 +150,34 @@
     -webkit-user-drag: none;
     user-select: none;
   }
+  /* Smiling end frame: sits under the bow video, fades in as the video dissolves away */
+  .art #endSmile {
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .art #endSmile.visible { opacity: 1; }
+  /* 4-second bow intro: one pass over the still, then fades out onto the smiling still */
+  .art .bow-video {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    /* Same slow breath as the stills underneath so the hand-off from video to end frame is seamless */
+    transform-origin: 50% 62%;
+    animation: breatheArt 24s ease-in-out infinite alternate;
+    will-change: transform;
+    opacity: 0;
+    transition: opacity 0.55s ease;
+    pointer-events: none;
+    background: transparent;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  .art .bow-video.playing { opacity: 1; }
   @keyframes breatheArt {
     0% { transform: scale(1.002); }
     100% { transform: scale(1.062); }
@@ -256,7 +286,7 @@
     max-width: calc(100% - 24px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.6s ease 1.9s;
+    transition: opacity 0.6s ease;
   }
   .bottom-actions.visible { opacity: 1; pointer-events: auto; }
 
@@ -438,7 +468,7 @@
     opacity: 0;
     transform: translateY(20px) scale(0.985);
     pointer-events: none;
-    transition: opacity 0.9s ease 0.2s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .letter-wrap.opened { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
 
@@ -477,7 +507,7 @@
     margin: 0 auto 10px;
     opacity: 0;
     transform: translateY(8px) scale(0.88);
-    transition: opacity 0.9s ease 0.3s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    transition: opacity 0.6s ease 0.05s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
   }
   .letter-wrap.opened .letter-sun { opacity: 1; transform: translateY(0) scale(1); }
   .letter-sun svg { width: 100%; height: 100%; overflow: visible; }
@@ -496,13 +526,13 @@
     display: block;
     opacity: 0;
     transform: translateY(12px);
-    transition: opacity 0.95s ease, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .gap { display: block; height: 0.5em; }
   .letter-wrap.opened .line {
     opacity: 1;
     transform: none;
-    transition-delay: var(--d, 0.5s), var(--d, 0.5s);
+    transition-delay: var(--d, 0.12s), var(--d, 0.12s);
   }
   .line.accent {
     font-weight: 500;
@@ -517,19 +547,19 @@
     margin: 16px auto 12px;
     background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
     opacity: 0.78;
-    transition: width 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .letter-wrap.opened .divider { width: 104px; transition-delay: var(--div-d, 2.6s); }
+  .letter-wrap.opened .divider { width: 104px; transition-delay: var(--div-d, 2.0s); }
 
   .signature {
     opacity: 0;
     transform: translateY(10px);
-    transition: opacity 1s ease, transform 1s ease;
+    transition: opacity 0.6s ease, transform 0.7s ease;
   }
   .letter-wrap.opened .signature {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: var(--sig-d, 2.85s), var(--sig-d, 2.85s);
+    transition-delay: var(--sig-d, 2.15s), var(--sig-d, 2.15s);
   }
 
   .sig-name {
@@ -751,6 +781,25 @@
     word-break: keep-all;
   }
 
+  /* ==================== JHS COUPLE CARD (html[data-jhs]) ====================
+     Compact letter layout tuned for a 390×844 phone: the card stays in the upper band
+     so both faces, the bowing hand gesture and the sunrise stay uncovered below it. */
+  html[data-jhs] .letter-wrap {
+    padding: calc(clamp(10px, 2.4vh, 22px) + var(--safe-top)) 12px calc(78px + var(--safe-bot));
+  }
+  html[data-jhs] .letter {
+    max-width: 358px;
+    padding: 17px 18px 15px;
+    border-radius: 20px;
+  }
+  html[data-jhs] .letter-sun { width: 26px; height: 26px; margin-bottom: 5px; }
+  html[data-jhs] .poem { font-size: clamp(13.5px, 3.64vw, 15.5px); line-height: 1.6; letter-spacing: -0.02em; }
+  html[data-jhs] .gap { height: 0.32em; }
+  html[data-jhs] .line.accent { font-size: 1.08em; }
+  html[data-jhs] .divider { margin: 9px auto 7px; }
+  html[data-jhs] .sig-name { font-size: 13.5px; letter-spacing: 0.02em; }
+  html[data-jhs] .sig-year { margin-top: 2px; font-size: 10px; }
+
   /* ==================== WIDER SCREENS: portrait card on warm paper ==================== */
   @media (min-width: 640px) {
     .stage { padding: 22px 0; }
@@ -780,6 +829,8 @@
     <div class="frame" id="frame">
       <div class="art" aria-hidden="true">
         <img id="heroImg" src="hero.jpg" alt="해돋이 아래에서 한복을 입은 두 사람이 고개 숙여 인사하는 수채화" draggable="false">
+        <img id="endSmile" src="end-smile.jpg" alt="" draggable="false" decoding="async">
+        <video id="bowVideo" class="bow-video" src="bow-intro.mp4" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
       </div>
       <div class="sun-aura" aria-hidden="true"></div>
       <div class="veil" aria-hidden="true"></div>
@@ -1027,6 +1078,8 @@
   const replayBtn = document.getElementById('replayBtn');
   const customizeBtn = document.getElementById('customizeBtn');
   const bgm = document.getElementById('bgm');
+  const bowVideo = document.getElementById('bowVideo');
+  const endSmile = document.getElementById('endSmile');
 
   const shareModal = document.getElementById('shareModal');
   const senderInput = document.getElementById('senderInput');
@@ -1080,17 +1133,17 @@
     }
 
     const els = poem.querySelectorAll('.line');
-    let delay = 0.5;
-    let lastDelay = 0.5;
+    let delay = 0.12;
+    let lastDelay = 0.12;
     els.forEach((el, idx) => {
       const prev = el.previousElementSibling;
-      if (idx > 0 && prev && prev.classList.contains('gap')) delay += 0.3;
+      if (idx > 0 && prev && prev.classList.contains('gap')) delay += 0.16;
       el.style.setProperty('--d', delay.toFixed(2) + 's');
       lastDelay = delay;
-      delay += 0.26;
+      delay += 0.13;
     });
-    const divD = lastDelay + 0.55;
-    const sigD = divD + 0.3;
+    const divD = lastDelay + 0.28;
+    const sigD = divD + 0.18;
     letterWrap.style.setProperty('--div-d', divD.toFixed(2) + 's');
     letterWrap.style.setProperty('--sig-d', sigD.toFixed(2) + 's');
   }
@@ -1281,7 +1334,66 @@
   });
 
   // ---------- Open / replay ----------
+  // Flow: cover → 4s bow video (one pass; the tap is the gesture that lets it play inline and
+  // starts the music) → the letter rises in as the two finish bowing and smile. Anything that
+  // stops the video (slow network, an in-app browser refusing playback, reduced motion) still
+  // lands on the letter — the reveal is idempotent and guarded by a hard timeout.
+  const SMILE_AT = 3.4;       // seconds into bow-intro.mp4 when the bow is done and the smile holds
+  const BOW_MAX_WAIT = 5500;  // hard stop: the letter never waits longer than this after the tap
+  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
   let isOpened = false;
+  let isRevealed = false;
+  let revealTimer = null;
+
+  function revealLetter() {
+    if (isRevealed) return;
+    isRevealed = true;
+    if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+    if (endSmile) endSmile.classList.add('visible');     // smiling still beneath the video
+    if (bowVideo) bowVideo.classList.remove('playing');  // dissolve the video onto that still
+    letterWrap.classList.add('opened');
+    bottomActions.classList.add('visible');
+  }
+
+  // Per-frame watch so the letter starts rising the moment the smile is on screen.
+  function watchSmile() {
+    if (isRevealed || !bowVideo) return;
+    if (typeof bowVideo.requestVideoFrameCallback !== 'function') return;
+    bowVideo.requestVideoFrameCallback(() => {
+      if (isRevealed || !bowVideo) return;
+      if (bowVideo.ended || bowVideo.currentTime >= SMILE_AT) revealLetter();
+      else watchSmile();
+    });
+  }
+
+  function startBow() {
+    if (!bowVideo || reduceMotion) { revealLetter(); return; }
+    revealTimer = setTimeout(revealLetter, BOW_MAX_WAIT);
+    try { bowVideo.currentTime = 0; } catch (err) { /* not seekable yet */ }
+    let played;
+    try { played = bowVideo.play(); } catch (err) { played = null; }
+    if (played && typeof played.then === 'function') {
+      played.then(() => {
+        if (isRevealed) return;
+        bowVideo.classList.add('playing');
+        watchSmile();
+      }).catch(() => { revealLetter(); });
+    } else if (played === undefined) {
+      bowVideo.classList.add('playing');
+      watchSmile();
+    } else {
+      revealLetter();
+    }
+  }
+
+  if (bowVideo) {
+    bowVideo.addEventListener('timeupdate', () => {
+      if (isOpened && !isRevealed && (bowVideo.ended || bowVideo.currentTime >= SMILE_AT)) revealLetter();
+    });
+    bowVideo.addEventListener('ended', revealLetter);
+    bowVideo.addEventListener('error', () => { if (isOpened) revealLetter(); });
+  }
 
   function openCard(x, y) {
     if (isOpened) return;
@@ -1289,9 +1401,8 @@
     startMusic();
     burstSparkles(x ?? W / 2, y ?? H * 0.4, 32);
     cover.classList.add('opened');
-    letterWrap.classList.add('opened');
     musicBtn.classList.add('visible');
-    bottomActions.classList.add('visible');
+    startBow();
   }
 
   openTrigger.addEventListener('click', (e) => openCard(e.clientX || W / 2, e.clientY || H * 0.4));
@@ -1304,9 +1415,17 @@
 
   replayBtn.addEventListener('click', (e) => {
     e.stopPropagation();
+    if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+    if (bowVideo) {
+      try { bowVideo.pause(); } catch (err) { /* ignore */ }
+      try { bowVideo.currentTime = 0; } catch (err) { /* ignore */ }
+      bowVideo.classList.remove('playing');
+    }
+    if (endSmile) endSmile.classList.remove('visible');
     letterWrap.classList.remove('opened');
     bottomActions.classList.remove('visible');
     isOpened = false;
+    isRevealed = false;
     setTimeout(() => cover.classList.remove('opened'), 80);
   });
 
