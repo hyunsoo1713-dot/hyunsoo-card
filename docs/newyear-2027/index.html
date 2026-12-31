@@ -906,10 +906,12 @@
   </main>
 
 <script>
-(() => {
+(async () => {
   'use strict';
 
   const DEFAULT_SENDER = '예수인교회 전현수 목사';
+  // Share links always point at this page; the jhs/ page overrides it with the main card URL.
+  const SHARE_BASE = window.location.origin + window.location.pathname;
   const MAX_NAME = 30;
   const MAX_TEXT = 200;
   const TARGET_VOLUME = 0.55;
@@ -949,15 +951,62 @@
   const clip = (s, n) => Array.from(String(s)).slice(0, n).join('');
   const normNL = (s) => String(s).replace(/\r\n?/g, '\n');
 
+  // ---------- ?z= codec: JSON -> UTF-8 -> deflate-raw -> base64url ----------
+  function bytesToB64url(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64urlToBytes(str) {
+    const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+    const bin = atob(b64 + pad);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  const hasCompression = typeof CompressionStream !== 'undefined' && typeof DecompressionStream !== 'undefined';
+
+  async function compressPayload(obj) {
+    if (!hasCompression) return '';
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    const buf = await new Response(stream).arrayBuffer();
+    return bytesToB64url(new Uint8Array(buf));
+  }
+
+  async function decompressPayload(z) {
+    if (!hasCompression || !z || z.length > 4096) return null;
+    const bytes = b64urlToBytes(z);
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    const buf = await new Response(stream).arrayBuffer();
+    if (buf.byteLength > 8192) return null;
+    const obj = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(buf));
+    return obj && typeof obj === 'object' ? obj : null;
+  }
+
   // ---------- Read personalization from the query string ----------
+  // ?z= carries {f, t} or {f, m} compressed with deflate-raw + base64url.
+  // Legacy ?from= / &text= / &msg= links keep working exactly as before.
   // Everything that comes from the query string is only ever placed in the DOM with
   // textContent (never innerHTML), so pasted markup stays plain text.
   const params = new URLSearchParams(window.location.search);
-  const rawFrom = clip(normNL(params.get('from') || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim(), MAX_NAME);
+  let zFrom = '', zText = '', zMsg = '';
+  if (params.get('z')) {
+    try {
+      const payload = await decompressPayload(params.get('z'));
+      if (payload) {
+        if (typeof payload.f === 'string') zFrom = payload.f;
+        if (typeof payload.t === 'string') zText = payload.t;
+        if (typeof payload.m === 'string') zMsg = payload.m;
+      }
+    } catch (err) { /* a malformed ?z= falls back to plain params and defaults */ }
+  }
+  const rawFrom = clip(normNL(zFrom || params.get('from') || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim(), MAX_NAME);
   const sender = rawFrom || DEFAULT_SENDER;
 
-  const rawText = clip(normNL(params.get('text') || '').trim(), MAX_TEXT);
-  const rawMsg = (params.get('msg') || '').trim().toLowerCase();
+  const rawText = clip(normNL(zText || params.get('text') || '').trim(), MAX_TEXT);
+  const rawMsg = (zMsg || params.get('msg') || '').trim().toLowerCase();
   const initial = rawText
     ? { msg: 'custom', text: rawText }
     : (rawMsg === 'a' || rawMsg === 'b' || rawMsg === 'c')
@@ -1291,23 +1340,36 @@
     }
   }
 
-  function buildShareUrl() {
+  async function buildShareUrl() {
     let choice = selectedChoice();
     const name = clip(senderInput.value.trim(), MAX_NAME);
-    const url = new URL(window.location.origin + window.location.pathname);
-    if (name) url.searchParams.set('from', name);
 
     if (choice === 'custom') {
       const txt = cleanCustom();
       if (txt) {
+        // Direct message: {from, text} -> ?z= (shorter than percent-encoded Korean text).
+        try {
+          const z = await compressPayload({ f: name, t: txt });
+          if (z) return { url: SHARE_BASE + '?z=' + z, name: name || DEFAULT_SENDER, choice: 'custom' };
+        } catch (err) { /* CompressionStream unavailable -> legacy link below */ }
+        const url = new URL(SHARE_BASE);
+        if (name) url.searchParams.set('from', name);
         url.searchParams.set('text', txt);
-      } else {
-        choice = 'b';
-        url.searchParams.set('msg', 'b');
+        return { url: url.toString(), name: name || DEFAULT_SENDER, choice: 'custom' };
       }
-    } else {
-      url.searchParams.set('msg', choice);
+      choice = 'b';
     }
+
+    // Template message: {from, msg} -> ?z=, with the legacy link as fallback.
+    try {
+      const payload = { m: choice };
+      if (name) payload.f = name;
+      const z = await compressPayload(payload);
+      if (z) return { url: SHARE_BASE + '?z=' + z, name: name || DEFAULT_SENDER, choice: choice };
+    } catch (err) { /* CompressionStream unavailable -> legacy link below */ }
+    const url = new URL(SHARE_BASE);
+    if (name) url.searchParams.set('from', name);
+    url.searchParams.set('msg', choice);
     return { url: url.toString(), name: name || DEFAULT_SENDER, choice: choice };
   }
 
@@ -1339,7 +1401,7 @@
   });
 
   copyLinkBtn.addEventListener('click', async () => {
-    const { url, name } = buildShareUrl();
+    const { url, name } = await buildShareUrl();
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(url);
@@ -1360,7 +1422,7 @@
   });
 
   nativeShareBtn.addEventListener('click', async () => {
-    const { url, name } = buildShareUrl();
+    const { url, name } = await buildShareUrl();
     if (navigator.share) {
       try {
         await navigator.share({
