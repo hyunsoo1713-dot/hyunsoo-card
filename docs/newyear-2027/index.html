@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fff1de">
+<title>2027 새해 인사 카드</title>
+<meta name="description" content="따뜻한 가야금·피아노 선율과 함께 열립니다 · 눌러서 확인해 보세요">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 새해 인사 카드">
+<meta property="og:title" content="2027 새해 인사 카드">
+<meta property="og:description" content="따뜻한 가야금·피아노 선율과 함께 열립니다 · 눌러서 확인해 보세요">
+<meta property="og:url" content="https://hyunsoo1713-dot.github.io/hyunsoo-card/newyear-2027/">
+<meta property="og:image" content="https://hyunsoo1713-dot.github.io/hyunsoo-card/newyear-2027/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 새해 인사 카드">
+<meta name="twitter:description" content="따뜻한 가야금·피아노 선율과 함께 열립니다 · 눌러서 확인해 보세요">
+<meta name="twitter:image" content="https://hyunsoo1713-dot.github.io/hyunsoo-card/newyear-2027/og-image.jpg">
+<!-- Fallback web font so any custom sender name or custom message renders in matching Hahmlet -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "CardHahmlet";
+    src: url("fonts/hahmlet-400.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "CardHahmlet";
+    src: url("fonts/hahmlet-500.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "CardBodoni";
+    src: url("fonts/bodoni-moda-500.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "CardBodoni";
+    src: url("fonts/bodoni-moda-500-italic.ttf") format("truetype");
+    font-weight: 500;
+    font-style: italic;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "CardSans";
+    src: url("fonts/notosanskr-400.ttf") format("truetype");
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "CardSans";
+    src: url("fonts/notosanskr-600.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: block;
+  }
+
+  /*
+   * 2027 새해 웹 카드 — 따뜻한 수채화 해돋이
+   * Palette: warm ivory / apricot / golden sunrise / deep brown ink.
+   * Artwork: hero.jpg (756×1344 watercolor: two people in hanbok bowing at sunrise).
+   * Layout: the artwork is a full-height portrait "frame". On phones the frame is the
+   * whole viewport; on wider screens the frame stays a portrait card centered on a warm paper backdrop.
+   */
+  :root {
+    --ivory: #fff8ee;
+    --peach: #ffe4cc;
+    --gold: #c1863a;
+    --gold-deep: #9a6220;
+    --gold-bright: #f6d79c;
+    --ink: #3a2618;
+    --ink-soft: rgba(58, 38, 24, 0.82);
+    --muted: #8a5a2a;
+    --panel: rgba(255, 250, 242, 0.83);
+    --panel-line: rgba(184, 126, 62, 0.38);
+    --glass-text: #6f4517;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bot: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: #f4e0ca;
+    color: var(--ink);
+    font-family: "CardHahmlet", "Hahmlet", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse 75% 55% at 50% 36%, #fff5e8 0%, rgba(255, 243, 228, 0) 70%),
+      linear-gradient(180deg, #f9e9d5 0%, #f3dcc4 55%, #eed3b8 100%);
+  }
+
+  .frame {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    background: #fff6ea;
+    isolation: isolate;
+  }
+
+  /* ==================== ARTWORK ==================== */
+  .art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    transform-origin: 50% 62%;
+    animation: breatheArt 24s ease-in-out infinite alternate;
+    will-change: transform;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  @keyframes breatheArt {
+    0% { transform: scale(1.002); }
+    100% { transform: scale(1.062); }
+  }
+
+  .sun-aura {
+    position: absolute;
+    left: 65%;
+    top: 49.6%;
+    width: 78%;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 232, 172, 0.62) 0%, rgba(255, 205, 130, 0.26) 30%, rgba(255, 196, 120, 0) 66%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 1;
+    animation: sunBreath 7.5s ease-in-out infinite;
+  }
+  @keyframes sunBreath {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.94); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.09); }
+  }
+
+  .veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 120% 58% at 50% 0%, rgba(255, 247, 236, 0.32) 0%, rgba(255, 247, 236, 0) 56%),
+      linear-gradient(180deg, rgba(255, 244, 230, 0.18) 0%, rgba(255, 244, 230, 0) 22%, rgba(120, 70, 30, 0) 74%, rgba(86, 48, 18, 0.2) 100%);
+  }
+
+  canvas#dustCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* ==================== MUSIC TOGGLE ==================== */
+  .music-btn {
+    position: absolute;
+    top: calc(14px + var(--safe-top));
+    right: 14px;
+    z-index: 40;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(190, 134, 68, 0.42);
+    background: rgba(255, 249, 240, 0.76);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #8a561c;
+    box-shadow: 0 6px 18px rgba(120, 70, 25, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.2s ease;
+  }
+  .music-btn.visible { opacity: 1; pointer-events: auto; }
+  .music-btn:active { transform: scale(0.92); }
+  .music-btn svg { width: 20px; height: 20px; display: block; }
+
+  .music-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2.5px;
+    height: 15px;
+  }
+  .music-bars span {
+    display: block;
+    width: 2px;
+    height: 6px;
+    border-radius: 2px;
+    background: #a86a26;
+    animation: soundWave 1.15s ease-in-out infinite;
+  }
+  .music-bars span:nth-child(2) { height: 13px; animation-delay: 0.2s; }
+  .music-bars span:nth-child(3) { height: 9px; animation-delay: 0.42s; }
+  @keyframes soundWave {
+    0%, 100% { transform: scaleY(0.45); opacity: 0.72; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  .music-btn.muted .music-bars { display: none; }
+  .music-btn:not(.muted) .icon-muted { display: none; }
+
+  /* ==================== BOTTOM ACTION BAR ==================== */
+  .bottom-actions {
+    position: absolute;
+    left: 50%;
+    bottom: calc(16px + var(--safe-bot));
+    transform: translateX(-50%);
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease 1.9s;
+  }
+  .bottom-actions.visible { opacity: 1; pointer-events: auto; }
+
+  .pill-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(190, 134, 68, 0.4);
+    background: rgba(255, 249, 240, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--glass-text);
+    box-shadow: 0 6px 18px rgba(120, 70, 25, 0.16);
+    font-family: "CardSans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .pill-btn:active { transform: scale(0.95); }
+  .pill-btn svg { width: 14px; height: 14px; opacity: 0.88; flex-shrink: 0; }
+
+  .pill-btn.primary {
+    border-color: rgba(193, 134, 58, 0.7);
+    background: linear-gradient(135deg, rgba(255, 224, 176, 0.95) 0%, rgba(255, 240, 216, 0.92) 100%);
+    color: #7a4712;
+    font-weight: 600;
+  }
+
+  /* ==================== STAGE 1: SEALED COVER ==================== */
+  .cover {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: calc(clamp(30px, 8.4vh, 76px) + var(--safe-top)) 20px 0;
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cover.opened { opacity: 0; transform: scale(1.05); pointer-events: none; }
+
+  .seal-card {
+    position: relative;
+    width: 100%;
+    max-width: 328px;
+    padding: 30px 24px 24px;
+    border-radius: 22px;
+    border: 1px solid var(--panel-line);
+    background: var(--panel);
+    backdrop-filter: blur(14px) saturate(1.05);
+    -webkit-backdrop-filter: blur(14px) saturate(1.05);
+    box-shadow:
+      0 24px 54px rgba(122, 70, 24, 0.2),
+      inset 0 0 0 5px rgba(255, 250, 242, 0.34),
+      inset 0 0 0 6px rgba(196, 140, 72, 0.2);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.3s ease;
+  }
+  .seal-card:hover { border-color: rgba(193, 134, 58, 0.62); }
+  .seal-card:active { transform: scale(0.975); }
+  .seal-card::before, .seal-card::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .seal-card::before { top: 13px; left: 13px; border-width: 1px 0 0 1px; border-top-left-radius: 10px; }
+  .seal-card::after  { bottom: 13px; right: 13px; border-width: 0 1px 1px 0; border-bottom-right-radius: 10px; }
+
+  .sun-mark {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sun-mark svg { width: 100%; height: 100%; overflow: visible; animation: sunPulse 3.8s ease-in-out infinite; }
+  @keyframes sunPulse {
+    0%, 100% { transform: scale(0.95); filter: drop-shadow(0 0 6px rgba(244, 186, 98, 0.5)); }
+    50% { transform: scale(1.06); filter: drop-shadow(0 0 15px rgba(244, 186, 98, 0.85)); }
+  }
+
+  .cover-year {
+    font-family: "CardBodoni", Georgia, serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+    color: var(--gold-deep);
+    margin-bottom: 9px;
+  }
+  .cover-title {
+    font-family: "CardHahmlet", "Hahmlet", Georgia, serif;
+    font-size: 20.5px;
+    font-weight: 500;
+    line-height: 1.46;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 8px;
+    word-break: keep-all;
+  }
+  .cover-from {
+    font-family: "CardSans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    margin-bottom: 22px;
+    word-break: keep-all;
+  }
+
+  .open-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 156px;
+    min-height: 46px;
+    padding: 0 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(193, 134, 58, 0.78);
+    background: linear-gradient(135deg, #f6cd8f 0%, #fbe3b9 100%);
+    color: #5f3710;
+    font-family: "CardSans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-indent: 0.14em;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(200, 140, 60, 0.28);
+    transition: transform 0.2s ease, background 0.25s ease;
+  }
+  .open-btn::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 999px;
+    border: 1px solid rgba(193, 134, 58, 0.42);
+    animation: ringPulse 2.6s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes ringPulse {
+    0% { transform: scale(0.95); opacity: 0.72; }
+    100% { transform: scale(1.16); opacity: 0; }
+  }
+  .seal-card:active .open-btn { transform: scale(0.96); }
+
+  .sound-hint {
+    margin-top: 14px;
+    font-family: "CardSans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11.5px;
+    color: rgba(58, 38, 24, 0.6);
+    letter-spacing: 0.02em;
+  }
+
+  /* ==================== STAGE 2: OPEN LETTER ==================== */
+  .letter-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(clamp(16px, 4vh, 40px) + var(--safe-top)) 16px calc(96px + var(--safe-bot));
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+    pointer-events: none;
+    transition: opacity 0.9s ease 0.2s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  }
+  .letter-wrap.opened { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+  .letter {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    padding: 26px 20px 22px;
+    text-align: center;
+    background: var(--panel);
+    backdrop-filter: blur(12px) saturate(1.05);
+    -webkit-backdrop-filter: blur(12px) saturate(1.05);
+    border-radius: 22px;
+    border: 1px solid var(--panel-line);
+    box-shadow:
+      0 24px 56px rgba(122, 70, 24, 0.2),
+      inset 0 0 0 5px rgba(255, 250, 242, 0.34),
+      inset 0 0 0 6px rgba(196, 140, 72, 0.2);
+  }
+  .corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: rgba(193, 134, 58, 0.62);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .corner.tl { top: 13px; left: 13px; border-width: 1px 0 0 1px; border-top-left-radius: 10px; }
+  .corner.tr { top: 13px; right: 13px; border-width: 1px 1px 0 0; border-top-right-radius: 10px; }
+  .corner.bl { bottom: 13px; left: 13px; border-width: 0 0 1px 1px; border-bottom-left-radius: 10px; }
+  .corner.br { bottom: 13px; right: 13px; border-width: 0 1px 1px 0; border-bottom-right-radius: 10px; }
+
+  .letter-sun {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 10px;
+    opacity: 0;
+    transform: translateY(8px) scale(0.88);
+    transition: opacity 0.9s ease 0.3s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+  }
+  .letter-wrap.opened .letter-sun { opacity: 1; transform: translateY(0) scale(1); }
+  .letter-sun svg { width: 100%; height: 100%; overflow: visible; }
+
+  .poem {
+    font-family: "CardHahmlet", "Hahmlet", Georgia, serif;
+    font-size: clamp(15px, 4.15vmin, 17.4px);
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .line {
+    display: block;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.95s ease, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gap { display: block; height: 0.5em; }
+  .letter-wrap.opened .line {
+    opacity: 1;
+    transform: none;
+    transition-delay: var(--d, 0.5s), var(--d, 0.5s);
+  }
+  .line.accent {
+    font-weight: 500;
+    font-size: 1.1em;
+    color: var(--gold-deep);
+    letter-spacing: -0.005em;
+  }
+
+  .divider {
+    width: 0;
+    height: 1px;
+    margin: 16px auto 12px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+    opacity: 0.78;
+    transition: width 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .letter-wrap.opened .divider { width: 104px; transition-delay: var(--div-d, 2.6s); }
+
+  .signature {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .letter-wrap.opened .signature {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: var(--sig-d, 2.85s), var(--sig-d, 2.85s);
+  }
+
+  .sig-name {
+    font-family: "CardHahmlet", "Hahmlet", Georgia, serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .sig-year {
+    margin-top: 4px;
+    font-family: "CardBodoni", Georgia, serif;
+    font-size: 11.5px;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: var(--gold-deep);
+  }
+
+  /* ==================== SHARE MODAL ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(60, 36, 16, 0.52);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .modal {
+    width: 100%;
+    max-width: 372px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 24px 20px 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(190, 134, 68, 0.5);
+    background: linear-gradient(170deg, #fffaf3 0%, #fff2e2 100%);
+    box-shadow: 0 28px 70px rgba(70, 40, 15, 0.45);
+    color: var(--ink);
+    font-family: "CardSans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    transform: translateY(12px) scale(0.97);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .modal-backdrop.open .modal { transform: translateY(0) scale(1); }
+
+  .modal h3 {
+    font-family: "CardHahmlet", "Hahmlet", Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #7a4712;
+    margin-bottom: 5px;
+  }
+  .modal-desc {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    word-break: keep-all;
+  }
+  .field-label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .name-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(190, 134, 68, 0.4);
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--ink);
+    font-family: "CardSans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .name-input:focus, .custom-text:focus { border-color: var(--gold); }
+  .name-input::placeholder, .custom-text::placeholder { color: rgba(58, 38, 24, 0.4); }
+
+  .msg-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin: 7px 0 12px;
+  }
+  .msg-chip { position: relative; display: block; cursor: pointer; }
+  .msg-chip input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  .msg-chip span {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(190, 134, 68, 0.34);
+    background: rgba(255, 255, 255, 0.62);
+    font-size: 12.6px;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    color: var(--ink-soft);
+    word-break: keep-all;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .msg-chip input:checked + span {
+    border-color: #c1863a;
+    background: linear-gradient(135deg, #ffe5c1 0%, #fff2dc 100%);
+    color: #6a3e10;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(193, 134, 58, 0.5);
+  }
+  .msg-chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .custom-wrap { margin: 0 0 11px; }
+  .custom-wrap[hidden] { display: none; }
+  .custom-text {
+    display: block;
+    width: 100%;
+    min-height: 88px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(190, 134, 68, 0.4);
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--ink);
+    font-family: "CardHahmlet", "Hahmlet", Georgia, serif;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+  }
+  .char-count {
+    margin-top: 3px;
+    text-align: right;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .char-count.near { color: #b23b2a; }
+
+  .preview-line {
+    margin: 8px 0 13px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: rgba(193, 134, 58, 0.09);
+    border: 1px dashed rgba(193, 134, 58, 0.36);
+    font-size: 12.3px;
+    color: var(--ink-soft);
+  }
+  .preview-line div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    line-height: 1.65;
+  }
+  .preview-line span { flex-shrink: 0; }
+  .preview-line strong {
+    font-family: "CardHahmlet", "Hahmlet", Georgia, serif;
+    font-weight: 500;
+    color: #7a4712;
+    text-align: right;
+    word-break: keep-all;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .m-btn {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(190, 134, 68, 0.42);
+    background: rgba(255, 255, 255, 0.68);
+    color: var(--ink);
+    font-family: "CardSans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.16s ease, background 0.2s ease;
+  }
+  .m-btn:active { transform: scale(0.96); }
+  .m-btn.accent {
+    border-color: #c1863a;
+    background: linear-gradient(135deg, #f4c987 0%, #f9deaf 100%);
+    color: #5b3410;
+  }
+  .m-btn.full {
+    grid-column: 1 / -1;
+    margin-top: 1px;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--ink-soft);
+    border-color: rgba(58, 38, 24, 0.16);
+    background: rgba(255, 255, 255, 0.42);
+  }
+
+  .toast {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #7a4712;
+    text-align: center;
+    min-height: 17px;
+    word-break: keep-all;
+  }
+
+  /* ==================== WIDER SCREENS: portrait card on warm paper ==================== */
+  @media (min-width: 640px) {
+    .stage { padding: 22px 0; }
+    .frame {
+      width: auto;
+      height: min(calc(100dvh - 44px), 880px);
+      aspect-ratio: 756 / 1344;
+      max-width: calc(100vw - 32px);
+      border-radius: 26px;
+      box-shadow: 0 36px 90px rgba(120, 70, 25, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.55);
+    }
+    .letter { padding: 26px 22px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.15s !important;
+      transition-delay: 0s !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="frame" id="frame">
+      <div class="art" aria-hidden="true">
+        <img id="heroImg" src="hero.jpg" alt="해돋이 아래에서 한복을 입은 두 사람이 고개 숙여 인사하는 수채화" draggable="false">
+      </div>
+      <div class="sun-aura" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <canvas id="dustCanvas" aria-hidden="true"></canvas>
+
+      <button class="music-btn muted" id="musicBtn" type="button" aria-label="배경음악 켜기 또는 끄기">
+        <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <line x1="22" y1="9" x2="16" y2="15"/>
+          <line x1="16" y1="9" x2="22" y2="15"/>
+        </svg>
+      </button>
+
+      <!-- STAGE 1: sealed cover -->
+      <section class="cover" id="cover" aria-label="닫힌 새해 인사 카드">
+        <div class="seal-card" id="openTrigger" role="button" tabindex="0" aria-label="새해 카드 열어보기">
+          <div class="sun-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="25" fill="rgba(240,170,70,0.10)"/>
+              <g stroke="#b9772b" stroke-width="1.5" stroke-linecap="round" opacity="0.85">
+                <path d="M32 5.5v6.5M32 52v6.5M5.5 32H12M52 32h6.5M13.3 13.3l4.6 4.6M46.1 46.1l4.6 4.6M50.7 13.3l-4.6 4.6M17.9 46.1l-4.6 4.6"/>
+              </g>
+              <circle cx="32" cy="32" r="11.5" fill="#e8a54a"/>
+              <circle cx="32" cy="32" r="7" fill="#f8d48f"/>
+              <circle cx="32" cy="32" r="3.4" fill="#fff3da"/>
+            </svg>
+          </div>
+          <div class="cover-year">2027</div>
+          <h1 class="cover-title">새해 인사가 도착했습니다</h1>
+          <p class="cover-from" id="coverFrom">예수인교회 전현수 목사</p>
+          <div class="open-btn" id="openBtn">열어보기</div>
+          <p class="sound-hint">음악과 함께 열립니다</p>
+        </div>
+      </section>
+
+      <!-- STAGE 2: opened letter -->
+      <section class="letter-wrap" id="letterWrap" aria-label="새해 인사 메시지 카드">
+        <article class="letter">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="letter-sun" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="22" fill="rgba(240,170,70,0.12)"/>
+              <path d="M19 39a13 13 0 0 1 26 0Z" fill="#e8a54a"/>
+              <path d="M25 39a7 7 0 0 1 14 0Z" fill="#f8d48f"/>
+              <path d="M8 39h48" stroke="#b9772b" stroke-width="1.4" stroke-linecap="round"/>
+              <g stroke="#b9772b" stroke-width="1.4" stroke-linecap="round" opacity="0.8">
+                <path d="M32 13v5M14.5 19l3.5 3.5M49.5 19L46 22.5"/>
+              </g>
+            </svg>
+          </div>
+
+          <p class="poem" id="poem" lang="ko"><span class="line">묵은 해를 조용히 내려놓고,</span><span class="line">새 아침의 빛 앞에서 안부를 전합니다.</span><span class="line">2027년 한 해, 걸음마다 평안이 머물고</span><span class="line">가정과 일터 위에 따뜻한 은혜와 소망이</span><span class="line">차곡차곡 쌓이기를 기도합니다.</span><span class="gap" aria-hidden="true"></span><span class="line accent">복된 새해 되세요.</span></p>
+
+          <div class="divider" aria-hidden="true"></div>
+
+          <footer class="signature">
+            <div class="sig-name" id="sigName">예수인교회 전현수 목사</div>
+            <div class="sig-year">2027</div>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Bottom action bar -->
+      <div class="bottom-actions" id="bottomActions">
+        <button class="pill-btn" id="replayBtn" type="button" aria-label="카드 다시 열기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <polyline points="3 3 3 8 8 8"/>
+          </svg>
+          <span>다시 보기</span>
+        </button>
+        <button class="pill-btn primary" id="customizeBtn" type="button" aria-label="내 이름으로 새해 인사 카드 보내기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span>내 이름으로 보내기</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Share with my name / message modal -->
+    <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h3 id="modalTitle">내 이름으로 보내기</h3>
+        <p class="modal-desc">보내는 분 이름과 전할 문구를 고르시면, 그 이름과 문구가 담긴 새해 카드 링크가 바로 만들어집니다.</p>
+
+        <label class="field-label" for="senderInput">보내는 사람</label>
+        <input class="name-input" id="senderInput" type="text" maxlength="30" placeholder="예: 예수인교회 전현수 목사" autocomplete="off">
+
+        <span class="field-label" id="msgLabel" style="margin-top:12px;">전할 문구</span>
+        <div class="msg-options" role="radiogroup" aria-labelledby="msgLabel">
+          <label class="msg-chip"><input type="radio" name="msgChoice" value="a"><span>A. 따뜻한 덕담</span></label>
+          <label class="msg-chip"><input type="radio" name="msgChoice" value="b" checked><span>B. 은은한 소망·축복</span></label>
+          <label class="msg-chip"><input type="radio" name="msgChoice" value="c"><span>C. 짧고 담백한 인사</span></label>
+          <label class="msg-chip"><input type="radio" name="msgChoice" value="custom"><span>직접 쓰기</span></label>
+        </div>
+
+        <div class="custom-wrap" id="customWrap" hidden>
+          <textarea class="custom-text" id="customText" maxlength="200" rows="3" placeholder="전할 문구를 직접 적어 주세요. (최대 200자, 줄바꿈 가능)"></textarea>
+          <div class="char-count" id="charCount">0 / 200</div>
+        </div>
+
+        <div class="preview-line">
+          <div><span>표시 이름</span><strong id="previewName">예수인교회 전현수 목사</strong></div>
+          <div><span>전할 문구</span><strong id="previewMsg">B. 은은한 소망·축복</strong></div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="m-btn" id="copyLinkBtn" type="button">링크 복사</button>
+          <button class="m-btn accent" id="nativeShareBtn" type="button">공유하기</button>
+          <button class="m-btn full" id="closeModalBtn" type="button">닫기</button>
+        </div>
+        <p class="toast" id="modalToast" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <audio id="bgm" src="bgm.mp3" loop preload="auto" playsinline></audio>
+  </main>
+
+<script>
+(() => {
+  'use strict';
+
+  const DEFAULT_SENDER = '예수인교회 전현수 목사';
+  const MAX_NAME = 30;
+  const MAX_TEXT = 200;
+  const TARGET_VOLUME = 0.55;
+
+  // A. 따뜻한 덕담 / B. 은은한 소망·축복 (기본) / C. 짧고 담백한 인사
+  const TEMPLATES = {
+    a: [
+      '지난 한 해, 함께 웃고 버텨 주셔서 고맙습니다.',
+      '새로 떠오르는 아침 햇살처럼',
+      '2027년의 모든 날이 평안하고',
+      '좋은 사람들과의 온기로 가득하기를 바랍니다.',
+      '새해 복 많이 받으세요.'
+    ],
+    b: [
+      '묵은 해를 조용히 내려놓고,',
+      '새 아침의 빛 앞에서 안부를 전합니다.',
+      '2027년 한 해, 걸음마다 평안이 머물고',
+      '가정과 일터 위에 따뜻한 은혜와 소망이',
+      '차곡차곡 쌓이기를 기도합니다.',
+      '복된 새해 되세요.'
+    ],
+    c: [
+      '2027년 새해 아침이 밝았습니다.',
+      '건강하시고, 평안하시고,',
+      '기쁨이 잔잔하게 이어지는 한 해 되시길 바랍니다.',
+      '새해 복 많이 받으세요.'
+    ]
+  };
+  const MSG_LABEL = {
+    a: 'A. 따뜻한 덕담',
+    b: 'B. 은은한 소망·축복',
+    c: 'C. 짧고 담백한 인사',
+    custom: '직접 쓰기'
+  };
+
+  // Clip by Unicode code points so a surrogate pair is never split.
+  const clip = (s, n) => Array.from(String(s)).slice(0, n).join('');
+  const normNL = (s) => String(s).replace(/\r\n?/g, '\n');
+
+  // ---------- Read personalization from the query string ----------
+  // Everything that comes from the query string is only ever placed in the DOM with
+  // textContent (never innerHTML), so pasted markup stays plain text.
+  const params = new URLSearchParams(window.location.search);
+  const rawFrom = clip(normNL(params.get('from') || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim(), MAX_NAME);
+  const sender = rawFrom || DEFAULT_SENDER;
+
+  const rawText = clip(normNL(params.get('text') || '').trim(), MAX_TEXT);
+  const rawMsg = (params.get('msg') || '').trim().toLowerCase();
+  const initial = rawText
+    ? { msg: 'custom', text: rawText }
+    : (rawMsg === 'a' || rawMsg === 'b' || rawMsg === 'c')
+      ? { msg: rawMsg, text: '' }
+      : { msg: 'b', text: '' };
+
+  // ---------- Elements ----------
+  const stage = document.getElementById('stage');
+  const frame = document.getElementById('frame');
+  const cover = document.getElementById('cover');
+  const openTrigger = document.getElementById('openTrigger');
+  const letterWrap = document.getElementById('letterWrap');
+  const poem = document.getElementById('poem');
+  const coverFrom = document.getElementById('coverFrom');
+  const sigName = document.getElementById('sigName');
+  const musicBtn = document.getElementById('musicBtn');
+  const bottomActions = document.getElementById('bottomActions');
+  const replayBtn = document.getElementById('replayBtn');
+  const customizeBtn = document.getElementById('customizeBtn');
+  const bgm = document.getElementById('bgm');
+
+  const shareModal = document.getElementById('shareModal');
+  const senderInput = document.getElementById('senderInput');
+  const previewName = document.getElementById('previewName');
+  const previewMsg = document.getElementById('previewMsg');
+  const customWrap = document.getElementById('customWrap');
+  const customText = document.getElementById('customText');
+  const charCount = document.getElementById('charCount');
+  const copyLinkBtn = document.getElementById('copyLinkBtn');
+  const nativeShareBtn = document.getElementById('nativeShareBtn');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const modalToast = document.getElementById('modalToast');
+  const msgRadios = Array.from(document.querySelectorAll('input[name="msgChoice"]'));
+
+  coverFrom.textContent = sender;
+  sigName.textContent = sender;
+  if (rawFrom) document.title = '2027 새해 인사 카드 · ' + sender;
+
+  // ---------- Poem rendering (textContent only) ----------
+  function renderPoem() {
+    poem.textContent = '';
+    const isCustom = initial.msg === 'custom';
+    const lines = isCustom ? initial.text.split('\n') : TEMPLATES[initial.msg].slice();
+
+    let lastIdx = -1;
+    for (let i = lines.length - 1; i >= 0; i--) {
+      if (lines[i].trim()) { lastIdx = i; break; }
+    }
+
+    const addGap = () => {
+      const g = document.createElement('span');
+      g.className = 'gap';
+      g.setAttribute('aria-hidden', 'true');
+      poem.appendChild(g);
+    };
+
+    let prevGap = true;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].replace(/\s+$/, '');
+      if (!line.trim()) {
+        if (i !== 0 && i !== lines.length - 1 && !prevGap) { addGap(); prevGap = true; }
+        continue;
+      }
+      const isAccent = !isCustom && i === lastIdx;
+      if (isAccent && i > 0 && !prevGap) addGap();
+      const span = document.createElement('span');
+      span.className = 'line' + (isAccent ? ' accent' : '');
+      span.textContent = line; // <-- plain text only; never innerHTML
+      poem.appendChild(span);
+      prevGap = false;
+    }
+
+    const els = poem.querySelectorAll('.line');
+    let delay = 0.5;
+    let lastDelay = 0.5;
+    els.forEach((el, idx) => {
+      const prev = el.previousElementSibling;
+      if (idx > 0 && prev && prev.classList.contains('gap')) delay += 0.3;
+      el.style.setProperty('--d', delay.toFixed(2) + 's');
+      lastDelay = delay;
+      delay += 0.26;
+    });
+    const divD = lastDelay + 0.55;
+    const sigD = divD + 0.3;
+    letterWrap.style.setProperty('--div-d', divD.toFixed(2) + 's');
+    letterWrap.style.setProperty('--sig-d', sigD.toFixed(2) + 's');
+  }
+  renderPoem();
+
+  // ---------- Golden dust & sunrise bokeh canvas ----------
+  const canvas = document.getElementById('dustCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, DPR = 1;
+  let dust = [], bokeh = [], sparks = [];
+
+  function seedParticles() {
+    const dustCount = Math.min(54, Math.max(16, Math.round((W * H) / 8200)));
+    dust = Array.from({ length: dustCount }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.7 + 0.7,
+      vy: -(Math.random() * 0.22 + 0.06),
+      phase: Math.random() * Math.PI * 2,
+      phaseSp: Math.random() * 0.03 + 0.01,
+      alpha: Math.random() * 0.34 + 0.18,
+      tw: Math.random() * 1.1 + 0.5,
+      warm: Math.random() > 0.35
+    }));
+    bokeh = Array.from({ length: 7 }, () => ({
+      x: Math.random() * W,
+      y: H * (0.16 + Math.random() * 0.5),
+      r: Math.random() * 34 + 18,
+      vx: (Math.random() - 0.5) * 0.06,
+      vy: -(Math.random() * 0.05 + 0.02),
+      phase: Math.random() * Math.PI * 2,
+      sp: Math.random() * 0.006 + 0.003,
+      a: Math.random() * 0.07 + 0.05
+    }));
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = frame.clientWidth;
+    H = frame.clientHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seedParticles();
+  }
+
+  function burstSparkles(cx, cy, count = 28) {
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const speed = Math.random() * 2.6 + 0.8;
+      sparks.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.4,
+        r: Math.random() * 2.0 + 0.8,
+        life: 1,
+        decay: Math.random() * 0.014 + 0.012
+      });
+    }
+  }
+
+  let t = 0;
+  function render() {
+    t += 0.016;
+    ctx.clearRect(0, 0, W, H);
+
+    // soft sunrise bokeh
+    for (let i = 0; i < bokeh.length; i++) {
+      const b = bokeh[i];
+      b.phase += b.sp;
+      b.x += b.vx + Math.sin(b.phase) * 0.08;
+      b.y += b.vy;
+      if (b.y < -b.r) { b.y = H + b.r; b.x = Math.random() * W; }
+      if (b.x < -b.r) b.x = W + b.r;
+      if (b.x > W + b.r) b.x = -b.r;
+      const a = b.a * (0.7 + 0.3 * Math.sin(b.phase * 1.7));
+      const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      g.addColorStop(0, 'rgba(255,228,172,' + a.toFixed(3) + ')');
+      g.addColorStop(0.6, 'rgba(255,212,150,' + (a * 0.4).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(255,200,140,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // floating golden dust
+    for (let i = 0; i < dust.length; i++) {
+      const d = dust[i];
+      d.phase += d.phaseSp;
+      d.y += d.vy;
+      d.x += Math.sin(d.phase) * 0.18;
+      if (d.y < -6) { d.y = H + 6; d.x = Math.random() * W; }
+      const a = d.alpha * (0.55 + 0.45 * Math.sin(t * d.tw + d.phase * 3));
+      if (a <= 0.012) continue;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = d.warm
+        ? 'rgba(255,240,204,' + a.toFixed(3) + ')'
+        : 'rgba(255,212,148,' + a.toFixed(3) + ')';
+      ctx.fill();
+    }
+
+    // burst sparkles when the card opens / is tapped
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.965;
+      p.vy *= 0.965;
+      p.life -= p.decay;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,238,196,' + (p.life * 0.92).toFixed(3) + ')';
+      ctx.fill();
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(frame);
+  requestAnimationFrame(render);
+
+  // ---------- Background music (fade in / out) ----------
+  let isMuted = true;
+  let playToken = 0;
+  let volTimer = null;
+
+  function clearVolTimer() {
+    if (volTimer) { clearInterval(volTimer); volTimer = null; }
+  }
+
+  function rampVolume(to, ms, done) {
+    clearVolTimer();
+    const from = bgm.volume;
+    const start = performance.now();
+    volTimer = setInterval(() => {
+      const k = Math.min(1, (performance.now() - start) / ms);
+      bgm.volume = Math.min(1, Math.max(0, from + (to - from) * k));
+      if (k >= 1) {
+        clearVolTimer();
+        if (done) done();
+      }
+    }, 50);
+  }
+
+  function startMusic() {
+    if (!bgm) return;
+    clearVolTimer();
+    const token = ++playToken;
+    try { bgm.volume = 0; } catch (err) { /* ignore */ }
+    let promise;
+    try { promise = bgm.play(); } catch (err) { promise = null; }
+    if (promise && typeof promise.then === 'function') {
+      promise.then(() => {
+        if (token !== playToken) return;
+        isMuted = false;
+        musicBtn.classList.remove('muted');
+        rampVolume(TARGET_VOLUME, 1600);
+      }).catch(() => {
+        if (token !== playToken) return;
+        isMuted = true;
+        musicBtn.classList.add('muted');
+      });
+    } else if (promise === undefined) {
+      isMuted = false;
+      musicBtn.classList.remove('muted');
+      rampVolume(TARGET_VOLUME, 1600);
+    }
+  }
+
+  function stopMusic() {
+    playToken++;
+    isMuted = true;
+    musicBtn.classList.add('muted');
+    rampVolume(0, 350, () => {
+      try { bgm.pause(); } catch (err) { /* ignore */ }
+    });
+  }
+
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (bgm.paused || isMuted) startMusic();
+    else stopMusic();
+  });
+
+  // ---------- Open / replay ----------
+  let isOpened = false;
+
+  function openCard(x, y) {
+    if (isOpened) return;
+    isOpened = true;
+    startMusic();
+    burstSparkles(x ?? W / 2, y ?? H * 0.4, 32);
+    cover.classList.add('opened');
+    letterWrap.classList.add('opened');
+    musicBtn.classList.add('visible');
+    bottomActions.classList.add('visible');
+  }
+
+  openTrigger.addEventListener('click', (e) => openCard(e.clientX || W / 2, e.clientY || H * 0.4));
+  openTrigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openCard(W / 2, H * 0.4);
+    }
+  });
+
+  replayBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    letterWrap.classList.remove('opened');
+    bottomActions.classList.remove('visible');
+    isOpened = false;
+    setTimeout(() => cover.classList.remove('opened'), 80);
+  });
+
+  // ---------- Share with my name modal ----------
+  function selectedChoice() {
+    const c = msgRadios.find((r) => r.checked);
+    return c ? c.value : 'b';
+  }
+
+  function cleanCustom() {
+    return clip(normNL(customText.value).trim(), MAX_TEXT);
+  }
+
+  function updateCharCount() {
+    const len = Array.from(customText.value).length;
+    charCount.textContent = len + ' / ' + MAX_TEXT;
+    charCount.classList.toggle('near', len >= MAX_TEXT - 10);
+  }
+
+  function syncModalUI() {
+    const choice = selectedChoice();
+    customWrap.hidden = choice !== 'custom';
+
+    const name = clip(senderInput.value.trim(), MAX_NAME);
+    previewName.textContent = name || DEFAULT_SENDER;
+
+    if (choice === 'custom') {
+      previewMsg.textContent = cleanCustom() ? '직접 쓴 문구' : MSG_LABEL.b + ' (기본)';
+    } else {
+      previewMsg.textContent = MSG_LABEL[choice];
+    }
+  }
+
+  function buildShareUrl() {
+    let choice = selectedChoice();
+    const name = clip(senderInput.value.trim(), MAX_NAME);
+    const url = new URL(window.location.origin + window.location.pathname);
+    if (name) url.searchParams.set('from', name);
+
+    if (choice === 'custom') {
+      const txt = cleanCustom();
+      if (txt) {
+        url.searchParams.set('text', txt);
+      } else {
+        choice = 'b';
+        url.searchParams.set('msg', 'b');
+      }
+    } else {
+      url.searchParams.set('msg', choice);
+    }
+    return { url: url.toString(), name: name || DEFAULT_SENDER, choice: choice };
+  }
+
+  function showToast(msg) {
+    modalToast.textContent = msg;
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => { modalToast.textContent = ''; }, 2600);
+  }
+
+  customizeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    modalToast.textContent = '';
+    senderInput.value = '';
+    msgRadios.forEach((r) => { r.checked = (r.value === initial.msg); });
+    if (initial.msg === 'custom') customText.value = initial.text;
+    updateCharCount();
+    syncModalUI();
+    shareModal.classList.add('open');
+    setTimeout(() => senderInput.focus(), 180);
+  });
+
+  senderInput.addEventListener('input', syncModalUI);
+  msgRadios.forEach((r) => r.addEventListener('change', syncModalUI));
+  customText.addEventListener('input', () => {
+    const v = normNL(customText.value);
+    if (Array.from(v).length > MAX_TEXT) customText.value = clip(v, MAX_TEXT);
+    updateCharCount();
+    syncModalUI();
+  });
+
+  copyLinkBtn.addEventListener('click', async () => {
+    const { url, name } = buildShareUrl();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast('‘' + name + '’ 새해 인사 링크가 복사되었습니다.');
+    } catch (err) {
+      showToast('링크 복사에 실패했어요. 다시 눌러 주세요.');
+    }
+  });
+
+  nativeShareBtn.addEventListener('click', async () => {
+    const { url, name } = buildShareUrl();
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: '2027 새해 인사 카드',
+          text: name + '님이 보낸 새해 인사 카드입니다.',
+          url: url
+        });
+      } catch (err) { /* user closed the share sheet */ }
+    } else {
+      copyLinkBtn.click();
+    }
+  });
+
+  function closeModal() { shareModal.classList.remove('open'); }
+  closeModalBtn.addEventListener('click', closeModal);
+  shareModal.addEventListener('click', (e) => { if (e.target === shareModal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && shareModal.classList.contains('open')) closeModal();
+  });
+
+  // gentle sparkle on tap after opening
+  stage.addEventListener('click', (e) => {
+    if (!isOpened || shareModal.classList.contains('open')) return;
+    const rect = frame.getBoundingClientRect();
+    burstSparkles(e.clientX - rect.left, e.clientY - rect.top, 10);
+  });
+})();
+</script>
+</body>
+</html>
